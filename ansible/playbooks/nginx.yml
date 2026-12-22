@@ -1,0 +1,16 @@
+---
+- name: Preparar Nginx en Ubuntu (no ejecutar en el laboratorio)
+  hosts: lab
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Instalar paquete Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: false
+    - name: Habilitar e iniciar servicio Nginx
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started
